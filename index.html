@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2f5d3a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Catálogo Isa" />
+  <meta name="description" content="Catálogo Casa das Rações Isa" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./logo-casa-racao.png" />
+  <title>Catálogo | Casa das Rações Isa</title>
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./logo-casa-racao.png" alt="Casa das Rações Isa" />
+        <div>
+          <h1>Casa das Rações Isa</h1>
+          <p>Catálogo de produtos</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div id="onlineBadge" class="badge online">Online</div>
+        <button id="addProductBtn" type="button" class="badge-btn add-btn hidden">+ Nova ração</button>
+        <button id="editModeBtn" type="button" class="badge-btn">Editar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="catalog">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Buscar produto ou código..." enterkeyhint="search" />
+        <select id="categoryFilter">
+          <option value="all">Todas</option>
+          <option value="cao">Cães</option>
+          <option value="gato">Gatos</option>
+          <option value="veterinario">Veterinário</option>
+          <option value="medicamento">Medicamentos</option>
+          <option value="higiene">Higiene</option>
+          <option value="petisco">Petiscos</option>
+          <option value="acessorio">Acessórios</option>
+          <option value="outro">Outros</option>
+        </select>
+      </div>
+      <div class="meta-row">
+        <span id="productCount">Carregando...</span>
+        <span id="cacheHint" class="muted"></span>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="loginDialog" class="product-dialog">
+    <form id="loginForm" class="dialog-card dialog-pad" autocomplete="off">
+      <h2>Modo loja</h2>
+      <p class="muted">Entre com a conta admin para editar fotos e preços.</p>
+      <label for="loginEmail">Usuário</label>
+      <input id="loginEmail" type="text" name="catalogo_user" autocomplete="off" required />
+      <label for="loginPassword">Senha</label>
+      <input id="loginPassword" type="password" name="catalogo_pass" autocomplete="new-password" required />
+      <p id="loginFeedback" class="feedback" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" id="loginCancelBtn" class="secondary-btn">Cancelar</button>
+        <button type="submit" class="close-btn">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="productDialog" class="product-dialog">
+    <div class="dialog-card">
+      <img id="dialogImage" alt="" />
+      <div class="dialog-body">
+        <p id="dialogCategory" class="chip"></p>
+        <h2 id="dialogTitle"></h2>
+        <p id="dialogCode" class="muted"></p>
+        <p id="dialogPrice" class="price"></p>
+
+        <div id="editPanel" class="edit-panel hidden">
+          <div id="editCodigoWrap" class="hidden">
+            <label for="editCodigo">Código (gerado automaticamente)</label>
+            <input id="editCodigo" type="text" readonly />
+          </div>
+          <label for="editDescricao">Nome</label>
+          <input id="editDescricao" type="text" />
+          <label for="editPreco">Preço (R$)</label>
+          <input id="editPreco" type="text" inputmode="decimal" placeholder="0,00" />
+          <label for="editCategoria">Categoria</label>
+          <select id="editCategoria">
+            <option value="cao">Cães</option>
+            <option value="gato">Gatos</option>
+            <option value="veterinario">Veterinário</option>
+            <option value="medicamento">Medicamentos</option>
+            <option value="higiene">Higiene</option>
+            <option value="petisco">Petiscos</option>
+            <option value="acessorio">Acessórios</option>
+            <option value="outro">Outros</option>
+          </select>
+          <div id="photoDropZone" class="photo-drop" tabindex="0">
+            <label class="file-btn" for="cameraInput">Tirar / escolher foto da embalagem</label>
+            <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden-file" />
+            <p class="paste-hint">Ou cole um print aqui (Ctrl+V)</p>
+          </div>
+          <p id="editFeedback" class="feedback" aria-live="polite"></p>
+          <button id="saveProductBtn" type="button" class="close-btn">Salvar alterações</button>
+          <button id="deleteProductBtn" type="button" class="danger-btn">Excluir ração</button>
+        </div>
+
+        <div class="dialog-actions">
+          <button id="whatsappBtn" type="button" class="whatsapp-btn">Enviar no WhatsApp</button>
+          <button id="closeDialogBtn" type="button" class="secondary-btn">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
