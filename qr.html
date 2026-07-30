@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code | Catálogo</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #1c2a1f;
+      background:
+        radial-gradient(circle at top left, #dceadf 0%, transparent 42%),
+        linear-gradient(160deg, #eef4ef, #f7f3ea 55%, #e8efe9);
+    }
+    main {
+      width: min(100%, 420px);
+      text-align: center;
+      background: #fff;
+      border: 1px solid #d7e2d8;
+      border-radius: 18px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 18px 40px rgba(28, 42, 31, 0.08);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.45rem; }
+    p {
+      margin: 0 auto 18px;
+      max-width: 32ch;
+      color: #5a6b5e;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    img {
+      width: 240px;
+      height: 240px;
+      display: block;
+      margin: 0 auto 16px;
+      border: 1px solid #d7e2d8;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .url {
+      word-break: break-all;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.82rem;
+      color: #2f6b3a;
+      background: #f2f7f3;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    a {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #2f6b3a;
+      color: #fff;
+      text-decoration: none;
+      font-family: "Segoe UI", sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Abrir catálogo</h1>
+    <p>Escaneie o QR Code com o celular.</p>
+    <img src="./qr-catalogo.png" alt="QR Code do catálogo" />
+    <div class="url">https://catalogo-8iuk.onrender.com</div>
+    <a href="./">Abrir catálogo</a>
+  </main>
+</body>
+</html>
